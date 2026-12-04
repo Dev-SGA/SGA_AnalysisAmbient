@@ -10,7 +10,7 @@ export default function DashboardsPage() {
       <PageHeader
         eyebrow="Athlete intelligence"
         title="Dashboards"
-        description="Central access point for the individual athlete dashboard applications already maintained in the SGA GitHub organization."
+        description="Stats dashboards for each athlete — match-by-match numbers, clips and season totals."
         meta={`${ATHLETE_DASHBOARDS.length} athletes · ${totalMatches} matches`}
       />
 

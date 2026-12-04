@@ -1,43 +1,23 @@
 import { PageHeader } from "@/components/PageHeader";
-import { ReferenceCards } from "@/components/ReferenceCards";
+import { ReferenceLibrary } from "@/components/ReferenceLibrary";
 
-const cards = [
-  {
-    title: "Match analysis framework",
-    kicker: "Individual",
-    description: "Base structure for evaluating actions, decisions and execution within game context.",
-    items: ["Game moments", "Role expectations", "Action quality", "Clip evidence"],
-  },
-  {
-    title: "Positional indicators",
-    kicker: "Reference",
-    description: "Position-specific technical, tactical, physical and behavioral signal groups.",
-    items: ["Core actions", "Progression markers", "Risk profile", "Development priorities"],
-  },
-  {
-    title: "Video tagging taxonomy",
-    kicker: "Workflow",
-    description: "Shared language for labeling clips and connecting video evidence to reports.",
-    items: ["Action type", "Pressure context", "Field zone", "Outcome grade"],
-  },
-  {
-    title: "Report templates",
-    kicker: "Output",
-    description: "Reusable structures for individual reports, progress reviews and comparison notes.",
-    items: ["Game report", "Season report", "Development plan", "Benchmark summary"],
-  },
+const folders = [
+  { name: "Game moments", description: "Defending, pressing, building and final third — individual reading of each moment." },
+  { name: "Positional references", description: "What good looks like for each position." },
+  { name: "Video clip libraries", description: "Example clips used to illustrate actions in sessions." },
+  { name: "Report templates", description: "Game reports, season reviews and development plans." },
 ];
 
 export default function IndividualAnalysisReferencesPage() {
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Methodology library"
+        eyebrow="Session material"
         title="Individual Analysis References"
-        description="Initial taxonomy for individual player analysis resources, templates and evaluation workflows."
-        meta="Structure prototype"
+        description="The individual-analysis references we keep in the Drive, organised in folders to use during sessions."
+        meta="Library"
       />
-      <ReferenceCards cards={cards} />
+      <ReferenceLibrary storageKey="sga-refs-individual-v1" seed={folders} hint="· paste the Drive link of each reference" />
     </div>
   );
 }

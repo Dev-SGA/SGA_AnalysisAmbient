@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Icon } from "@/components/Icon";
 import { NAV_ITEMS } from "@/lib/navigation";
 
@@ -13,55 +13,45 @@ function isActive(pathname: string, href: string) {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
-  const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    navRef.current?.querySelector<HTMLElement>("a.active")?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [pathname]);
 
   if (pathname === "/login") return <>{children}</>;
 
-  const current = NAV_ITEMS.find((item) => isActive(pathname, item.href));
-
   return (
     <div className="app-shell">
-      <header className="mobile-bar">
-        <Link href="/" aria-label="SGA Performance home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/sga-horizontal-white.png" alt="SGA Performance" className="mobile-bar-logo" />
-        </Link>
-        <button type="button" className="mobile-bar-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          {current?.label ?? "Menu"} <span aria-hidden="true">{open ? "×" : "☰"}</span>
-        </button>
-      </header>
+      <div className="topbar-wrap">
+        <header className="topbar">
+          <Link href="/" className="topbar-brand" aria-label="SGA Performance — home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/sga-horizontal-white.png" alt="SGA Performance" />
+          </Link>
 
-      <aside className={`sidebar ${open ? "is-open" : ""}`} aria-label="SGA Analysis navigation">
-        <Link href="/" className="brand" aria-label="SGA Performance — home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/sga-horizontal-white.png" alt="SGA Performance" className="brand-logo" />
-        </Link>
-        <p className="brand-tag">Analysis Environment</p>
+          <nav className="topbar-links" aria-label="Sections" ref={navRef}>
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  title={item.label}
+                  className={active ? "active" : ""}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.nav}
+                </Link>
+              );
+            })}
+          </nav>
 
-        <nav className="sidebar-nav">
-          {NAV_ITEMS.map((item) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`sidebar-link ${active ? "active" : ""}`}
-                aria-current={active ? "page" : undefined}
-              >
-                <Icon name={item.icon} size={19} />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="sidebar-footer">
-          <span className="sidebar-status"><i /> Secure session</span>
-          <a href="/api/logout" className="logout-link"><Icon name="logout" size={16} /> Sign out</a>
-        </div>
-      </aside>
+          <a href="/api/logout" className="topbar-logout" title="Sign out" aria-label="Sign out">
+            <Icon name="logout" size={18} />
+          </a>
+        </header>
+      </div>
 
       <main className="app-main">
         <div className="app-content">{children}</div>

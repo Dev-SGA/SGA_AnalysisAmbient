@@ -1,27 +1,6 @@
+import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
-
-const achievementGroups = [
-  {
-    title: "Performance milestones",
-    description: "Season ratings, match impact, consistency streaks and statistical career highs.",
-    count: "0 records",
-  },
-  {
-    title: "Development achievements",
-    description: "Progress against individual plans, position-specific growth and training outcomes.",
-    count: "0 records",
-  },
-  {
-    title: "Tactical recognition",
-    description: "Decision-making improvements, Tactical IQ results and game intelligence markers.",
-    count: "0 records",
-  },
-  {
-    title: "Media evidence",
-    description: "Selected clips, best actions and curated moments linked to achievement records.",
-    count: "0 records",
-  },
-];
+import { ACHIEVEMENT_PHOTOS, LEVELS } from "@/lib/achievements";
 
 export default function SgaPlayerAchievementsPage() {
   return (
@@ -29,22 +8,34 @@ export default function SgaPlayerAchievementsPage() {
       <PageHeader
         eyebrow="Player recognition"
         title="SGA Player Achievements"
-        description="Initial wall for achievements, development milestones and evidence-backed player recognition."
-        meta="Empty-state prototype"
+        description="Athletes who reached a professional or national team."
+        meta={`${ACHIEVEMENT_PHOTOS.length} athletes`}
       />
-      <section className="achievement-grid">
-        {achievementGroups.map((group) => (
-          <article className="achievement-card" key={group.title}>
-            <div className="achievement-medal">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/sga-symbol-white.png" alt="" />
+      {LEVELS.map((level) => {
+        const photos = ACHIEVEMENT_PHOTOS.filter((p) => p.level === level.key);
+        return (
+          <section key={level.key} className="section-block ach-section">
+            <div className="section-heading">
+              <p className="eyebrow">Reached</p>
+              <h2>{level.label}</h2>
             </div>
-            <h2>{group.title}</h2>
-            <p>{group.description}</p>
-            <span>{group.count}</span>
-          </article>
-        ))}
-      </section>
+            {photos.length ? (
+              <div className="ach-grid">
+                {photos.map((photo) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={photo.src} src={photo.src} alt={photo.alt} className="ach-photo" loading="lazy" />
+                ))}
+              </div>
+            ) : (
+              <div className="ach-empty">
+                <Icon name="image" size={28} />
+                <p>Athlete photos will appear here.</p>
+                <small>Add photos to <code>public/athletes</code> and list them in <code>lib/achievements.ts</code>.</small>
+              </div>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }
