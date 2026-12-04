@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
 import { ATHLETE_DASHBOARDS } from "@/lib/dashboards";
 
@@ -10,28 +10,29 @@ export default function DashboardsPage() {
       <PageHeader
         eyebrow="Athlete intelligence"
         title="Dashboards"
-        description="Stats dashboards for each athlete — match-by-match numbers, clips and season totals."
+        description="Click an athlete to open his stats dashboard — match-by-match numbers, clips and season totals."
         meta={`${ATHLETE_DASHBOARDS.length} athletes · ${totalMatches} matches`}
       />
 
-      <section className="dashboard-grid">
-        {ATHLETE_DASHBOARDS.map((dashboard) => (
-          <article className="dashboard-card" key={dashboard.slug}>
-            <div className="dashboard-card-top">
-              <span className="dashboard-avatar">{dashboard.athlete.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>
-              <span className="status-pill status-ready">GitHub linked</span>
-            </div>
-            <h2>{dashboard.athlete}</h2>
-            <p>{dashboard.club}</p>
-            <dl>
-              <div><dt>Matches</dt><dd>{dashboard.matches}</dd></div>
-              <div><dt>Source</dt><dd>{dashboard.repository}</dd></div>
-            </dl>
-            <div className="dashboard-actions">
-              <Link href={`/dashboards/${dashboard.slug}`} className="button-card">Open hub view</Link>
-              <a href={dashboard.repositoryUrl} target="_blank" rel="noopener noreferrer" className="button-link">Repository</a>
-            </div>
-          </article>
+      <section className="player-grid">
+        {ATHLETE_DASHBOARDS.map((d) => (
+          <a
+            key={d.slug}
+            href={d.deploymentUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="player-card"
+            aria-label={`Open ${d.athlete} dashboard`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={d.photo} alt={d.athlete} loading="lazy" />
+            <span className="player-card-open"><Icon name="external" size={16} /></span>
+            <span className="player-card-info">
+              <strong>{d.athlete}</strong>
+              <small>{d.club}</small>
+              <em>{d.matches} {d.matches === 1 ? "match" : "matches"}</em>
+            </span>
+          </a>
         ))}
       </section>
     </div>

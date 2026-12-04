@@ -5,8 +5,8 @@ export type AthleteDashboard = {
   matches: number;
   repository: string;
   repositoryUrl: string;
-  deploymentUrl?: string;
-  accent: string;
+  deploymentUrl: string;
+  photo: string;
 };
 
 export const ATHLETE_DASHBOARDS: AthleteDashboard[] = [
@@ -17,7 +17,8 @@ export const ATHLETE_DASHBOARDS: AthleteDashboard[] = [
     matches: 2,
     repository: "BenDezalovski_Stats001",
     repositoryUrl: "https://github.com/Dev-SGA/BenDezalovski_Stats001",
-    accent: "#1be7ff",
+    deploymentUrl: "https://ben-dezalovski-stats001.vercel.app",
+    photo: "/players/ben-dezalovski.jpg",
   },
   {
     slug: "blake-wilson",
@@ -26,7 +27,8 @@ export const ATHLETE_DASHBOARDS: AthleteDashboard[] = [
     matches: 2,
     repository: "BlakeWilson_Stats001",
     repositoryUrl: "https://github.com/Dev-SGA/BlakeWilson_Stats001",
-    accent: "#8980f5",
+    deploymentUrl: "https://blake-wilson-stats001.vercel.app",
+    photo: "/players/blake-wilson.jpg",
   },
   {
     slug: "danilo-reis",
@@ -35,7 +37,8 @@ export const ATHLETE_DASHBOARDS: AthleteDashboard[] = [
     matches: 2,
     repository: "DaniloReis_Stats001",
     repositoryUrl: "https://github.com/Dev-SGA/DaniloReis_Stats001",
-    accent: "#31e981",
+    deploymentUrl: "https://danilo-reis-stats001.vercel.app",
+    photo: "/players/danilo-reis.jpg",
   },
   {
     slug: "hudson-cicala",
@@ -44,7 +47,8 @@ export const ATHLETE_DASHBOARDS: AthleteDashboard[] = [
     matches: 15,
     repository: "HudsonCicala_Stats002",
     repositoryUrl: "https://github.com/Dev-SGA/HudsonCicala_Stats002",
-    accent: "#fed766",
+    deploymentUrl: "https://hudson-cicala-stats002.vercel.app",
+    photo: "/players/hudson-cicala.jpg",
   },
   {
     slug: "joel-barson",
@@ -53,7 +57,8 @@ export const ATHLETE_DASHBOARDS: AthleteDashboard[] = [
     matches: 3,
     repository: "JoelBarson_Stats001",
     repositoryUrl: "https://github.com/Dev-SGA/JoelBarson_Stats001",
-    accent: "#5aa2e0",
+    deploymentUrl: "https://joel-barson-stats001.vercel.app",
+    photo: "/players/joel-barson.jpg",
   },
   {
     slug: "kai-vadivelu",
@@ -62,7 +67,8 @@ export const ATHLETE_DASHBOARDS: AthleteDashboard[] = [
     matches: 3,
     repository: "KaiVadivelu_Stats001",
     repositoryUrl: "https://github.com/Dev-SGA/KaiVadivelu_Stats001",
-    accent: "#fe4a49",
+    deploymentUrl: "https://kai-vadivelu-stats001.vercel.app",
+    photo: "/players/kai-vadivelu.jpg",
   },
   {
     slug: "lincoln-cicala",
@@ -71,7 +77,8 @@ export const ATHLETE_DASHBOARDS: AthleteDashboard[] = [
     matches: 7,
     repository: "LincolnCicala_Stats001",
     repositoryUrl: "https://github.com/Dev-SGA/LincolnCicala_Stats001",
-    accent: "#6cc39a",
+    deploymentUrl: "https://lincoln-cicala-stats001.vercel.app",
+    photo: "/players/lincoln-cicala.jpg",
   },
   {
     slug: "maddox-choate",
@@ -80,7 +87,8 @@ export const ATHLETE_DASHBOARDS: AthleteDashboard[] = [
     matches: 3,
     repository: "MaddoxChoate_Stats001",
     repositoryUrl: "https://github.com/Dev-SGA/MaddoxChoate_Stats001",
-    accent: "#e0a82e",
+    deploymentUrl: "https://maddox-choate-stats001.vercel.app",
+    photo: "/players/maddox-choate.jpg",
   },
 ];
 
