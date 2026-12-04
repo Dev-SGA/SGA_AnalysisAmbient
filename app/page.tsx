@@ -1,11 +1,14 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { ATHLETE_DASHBOARDS } from "@/lib/dashboards";
 import { NAV_ITEMS } from "@/lib/navigation";
 
+const totalMatches = ATHLETE_DASHBOARDS.reduce((sum, item) => sum + item.matches, 0);
+
 const quickStats = [
   { value: String(ATHLETE_DASHBOARDS.length), label: "Athlete dashboards" },
-  { value: String(ATHLETE_DASHBOARDS.reduce((sum, item) => sum + item.matches, 0)), label: "Mapped matches" },
-  { value: "9", label: "Environment sections" },
+  { value: String(totalMatches), label: "Matches analysed" },
+  { value: "8", label: "Analysis modules" },
   { value: "1", label: "Interactive reference" },
 ];
 
@@ -14,29 +17,22 @@ export default function HomePage() {
     <div className="home-page">
       <section className="hero-panel">
         <div className="hero-copy">
-          <p className="eyebrow">SGA Performance Intelligence</p>
-          <h1>Analysis environment for player development.</h1>
+          <p className="eyebrow">SGA Performance · Analysis Environment</p>
+          <h1>Data-driven football<br />analysis, in one place.</h1>
           <p className="hero-lede">
-            A centralized hub for athlete dashboards, reference frameworks, tactical evaluation and
-            SGA performance services — structured as a Vercel-ready Next.js application.
+            Athlete dashboards, indicator references, tactical evaluation and performance services —
+            everything SGA uses to unlock the full potential of each player.
           </p>
           <div className="hero-actions">
-            <Link href="/dashboards" className="button-primary">Explore dashboards</Link>
+            <Link href="/dashboards" className="button-primary">Explore dashboards <Icon name="arrow" size={16} /></Link>
             <Link href="/player-indicators-references" className="button-secondary">Open indicator map</Link>
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">
-          <div className="hero-orbit hero-orbit-one" />
-          <div className="hero-orbit hero-orbit-two" />
-          <div className="hero-card hero-card-main">
-            <span>Analysis Index</span>
-            <strong>92</strong>
-            <small>Prototype metric</small>
-          </div>
-          <div className="hero-card hero-card-floating">
-            <span>Player refs</span>
-            <strong>Active</strong>
-          </div>
+          <div className="hero-ring hero-ring-one" />
+          <div className="hero-ring hero-ring-two" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/sga-vertical-white.png" alt="" className="hero-logo" />
         </div>
       </section>
 
@@ -51,13 +47,15 @@ export default function HomePage() {
 
       <section className="section-block">
         <div className="section-heading">
-          <p className="eyebrow">Navigation</p>
-          <h2>Environment sections</h2>
+          <div>
+            <p className="eyebrow">Navigate</p>
+            <h2>Environment sections</h2>
+          </div>
         </div>
         <div className="menu-card-grid">
           {NAV_ITEMS.filter((item) => item.href !== "/").map((item) => (
             <Link href={item.href} className="menu-card" key={item.href}>
-              <span className="menu-card-short">{item.short}</span>
+              <span className="menu-card-icon"><Icon name={item.icon} size={22} /></span>
               <span className="menu-card-content">
                 <strong>{item.label}</strong>
                 <small>{item.description}</small>

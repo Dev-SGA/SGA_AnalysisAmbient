@@ -35,7 +35,10 @@ export default function SgaPlayerAchievementsPage() {
       <section className="achievement-grid">
         {achievementGroups.map((group) => (
           <article className="achievement-card" key={group.title}>
-            <div className="achievement-medal">SGA</div>
+            <div className="achievement-medal">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/sga-symbol-white.png" alt="" />
+            </div>
             <h2>{group.title}</h2>
             <p>{group.description}</p>
             <span>{group.count}</span>

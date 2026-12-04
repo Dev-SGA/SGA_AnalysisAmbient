@@ -16,10 +16,10 @@ export default function DashboardsPage() {
 
       <section className="dashboard-grid">
         {ATHLETE_DASHBOARDS.map((dashboard) => (
-          <article className="dashboard-card" key={dashboard.slug} style={{ "--card-accent": dashboard.accent } as React.CSSProperties}>
+          <article className="dashboard-card" key={dashboard.slug}>
             <div className="dashboard-card-top">
               <span className="dashboard-avatar">{dashboard.athlete.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>
-              <span className="status-pill status-prototype">linked repo</span>
+              <span className="status-pill status-ready">GitHub linked</span>
             </div>
             <h2>{dashboard.athlete}</h2>
             <p>{dashboard.club}</p>

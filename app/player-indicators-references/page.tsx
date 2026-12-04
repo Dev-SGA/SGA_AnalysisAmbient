@@ -6,7 +6,7 @@ export default function PlayerIndicatorsReferencesPage() {
       <PageHeader
         eyebrow="Methodology library"
         title="Player Indicators References"
-        description="Interactive positional indicator mind map copied into this environment as a local static reference."
+        description="Interactive mind map of technical, tactical and physical indicators by position."
         meta="Interactive map"
       />
       <section className="embed-panel mindmap-embed">
