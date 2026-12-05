@@ -2,19 +2,64 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
+import { useLang } from "@/components/LangProvider";
+import { MediaButton, collectMedia, type MediaIndex } from "@/components/MediaButton";
 import { useLocalStorage } from "@/components/useLocalStorage";
-import { MOMENTS, QUESTIONS, type Moment } from "@/lib/tactical";
+import { LEVELS, MOMENTS, iqMediaKey, questionsForLevel, type Moment } from "@/lib/tactical";
 
-export function TacticalStudyGuide() {
+type HistoryEntry = { level: number; correct: number; total: number; at: string };
+
+export function TacticalStudyGuide({ media }: { media: MediaIndex }) {
+  const { lang, t } = useLang();
+  const [level, setLevel] = useState(1);
   const [filter, setFilter] = useState<Moment | "All">("All");
-  const { value: answers, update, reset } = useLocalStorage<Record<string, number>>("sga-tiq-answers-v1", {});
+  const [justSaved, setJustSaved] = useState<HistoryEntry | null>(null);
+  const { value: answers, update } = useLocalStorage<Record<string, number>>("sga-tiq-answers-v2", {});
+  const { value: history, update: updateHistory } = useLocalStorage<HistoryEntry[]>("sga-tiq-history-v1", []);
 
-  const visible = QUESTIONS.filter((q) => filter === "All" || q.moment === filter);
-  const answered = QUESTIONS.filter((q) => answers[q.id] !== undefined);
+  const levelQuestions = questionsForLevel(level);
+  const visible = levelQuestions.filter((q) => filter === "All" || q.moment === filter);
+  const answered = levelQuestions.filter((q) => answers[q.id] !== undefined);
   const correct = answered.filter((q) => answers[q.id] === q.answer).length;
+  const allAnswered = answered.length === levelQuestions.length;
+  const info = LEVELS.find((l) => l.level === level)!;
+  const doneLevels = new Set(history.map((h) => h.level));
+
+  const clearLevel = () =>
+    update((a) => Object.fromEntries(Object.entries(a).filter(([id]) => !levelQuestions.some((q) => q.id === id))));
+
+  const completeLevel = () => {
+    if (!allAnswered) return;
+    const entry: HistoryEntry = { level, correct, total: levelQuestions.length, at: new Date().toISOString() };
+    updateHistory((h) => [entry, ...h]);
+    clearLevel();
+    setJustSaved(entry);
+  };
+
+  const chooseLevel = (n: number) => {
+    setLevel(n);
+    setFilter("All");
+    setJustSaved(null);
+  };
+
+  const fmt = (iso: string) =>
+    new Date(iso).toLocaleString(lang === "pt" ? "pt-BR" : lang === "es" ? "es" : "en-US", { dateStyle: "medium", timeStyle: "short" });
 
   return (
     <div className="tiq">
+      <div className="ind-tabs" role="tablist" aria-label={t("iq.level")}>
+        {LEVELS.map((l) => (
+          <button key={l.level} role="tab" aria-selected={l.level === level} className={l.level === level ? "active" : ""} onClick={() => chooseLevel(l.level)}>
+            {t("iq.level")} {l.level} · {l.name}
+            {doneLevels.has(l.level) ? <Icon name="check" size={14} /> : null}
+          </button>
+        ))}
+      </div>
+
+      <p className="ind-count">
+        <strong>{t("iq.level")} {level}</strong> {info.focus}
+      </p>
+
       <section className="tiq-concepts">
         {MOMENTS.map((m) => (
           <button key={m.name} type="button" className={`tiq-concept ${filter === m.name ? "active" : ""}`} onClick={() => setFilter(filter === m.name ? "All" : m.name)}>
@@ -28,14 +73,25 @@ export function TacticalStudyGuide() {
       <div className="tiq-bar">
         <div className="ind-tabs">
           {(["All", ...MOMENTS.map((m) => m.name)] as const).map((name) => (
-            <button key={name} className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>{name}</button>
+            <button key={name} className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>{name === "All" ? t("iq.all") : name}</button>
           ))}
         </div>
         <div className="tiq-score">
-          <strong>{correct}/{answered.length}</strong> correct · {answered.length}/{QUESTIONS.length} answered
-          <button type="button" onClick={() => reset()}><Icon name="reset" size={14} /> Restart</button>
+          <strong>{correct}/{answered.length}</strong> {t("iq.correct")} · {answered.length}/{levelQuestions.length} {t("iq.answered")}
+          <button type="button" className={`tiq-complete ${allAnswered ? "ready" : ""}`} onClick={completeLevel} disabled={!allAnswered} title={allAnswered ? "" : t("iq.completeHint")}>
+            <Icon name="check" size={14} /> {t("iq.complete")}
+          </button>
+          <button type="button" onClick={clearLevel}><Icon name="reset" size={14} /> {t("iq.restart")}</button>
         </div>
       </div>
+
+      {justSaved ? (
+        <p className="tiq-explain right">
+          <strong>{t("iq.saved")}</strong> {t("iq.level")} {justSaved.level} — {justSaved.correct}/{justSaved.total} · {fmt(justSaved.at)}
+        </p>
+      ) : !allAnswered ? null : (
+        <p className="ind-note">{t("iq.completeHint")}</p>
+      )}
 
       <div className="tiq-list">
         {visible.map((q) => {
@@ -49,7 +105,8 @@ export function TacticalStudyGuide() {
               </header>
               <h3>{q.title}</h3>
               <div className="tiq-clip">
-                {q.clipUrl ? <a href={q.clipUrl} target="_blank" rel="noopener noreferrer"><Icon name="sessions" size={22} /> Watch the clip</a> : <span><Icon name="sessions" size={22} /> Clip to be added</span>}
+                <span><Icon name="sessions" size={22} /> {t("iq.clip")}</span>
+                <MediaButton title={q.title} items={collectMedia(media, iqMediaKey(q.id))} />
               </div>
               <p className="tiq-situation">{q.situation}</p>
               <p className="tiq-question">{q.question}</p>
@@ -65,14 +122,42 @@ export function TacticalStudyGuide() {
               </div>
               {done ? (
                 <p className={`tiq-explain ${chosen === q.answer ? "right" : "wrong"}`}>
-                  <strong>{chosen === q.answer ? "Correct." : "Not quite."}</strong> {q.explanation}
+                  <strong>{chosen === q.answer ? t("iq.right") : t("iq.wrong")}</strong> {q.explanation}
                 </p>
               ) : null}
             </article>
           );
         })}
       </div>
-      <p className="ind-note">Sample questions to show the format. Answers are saved in this browser. New plays and clips can be added to <code>lib/tactical.ts</code>.</p>
+
+      <section className="section-block">
+        <div className="section-heading">
+          <p className="eyebrow">{t("iq.historyEyebrow")}</p>
+          <h2>{t("iq.history")}</h2>
+        </div>
+        {history.length === 0 ? (
+          <p className="lib-empty">{t("iq.noHistory")}</p>
+        ) : (
+          <div className="tiq-history">
+            <table>
+              <thead>
+                <tr><th>{t("iq.colLevel")}</th><th>{t("iq.colResult")}</th><th>{t("iq.colDate")}</th></tr>
+              </thead>
+              <tbody>
+                {history.map((h) => (
+                  <tr key={h.at}>
+                    <td>{t("iq.level")} {h.level} · {LEVELS.find((l) => l.level === h.level)?.name}</td>
+                    <td><strong>{h.correct}/{h.total}</strong> ({Math.round((h.correct / h.total) * 100)}%)</td>
+                    <td>{fmt(h.at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <p className="ind-note">{t("iq.note")}</p>
     </div>
   );
 }

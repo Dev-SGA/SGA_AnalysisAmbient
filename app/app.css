@@ -529,3 +529,14 @@
 
 .concept-text { margin: 0; color: var(--text-2); }
 .lib-folder > header .media-btn { align-self: center; }
+
+/* ---------- Tactical IQ levels and history ---------- */
+
+.tiq-clip { gap: 0.6rem; }
+.tiq-score button.tiq-complete:disabled { opacity: 0.45; cursor: not-allowed; }
+.tiq-score button.tiq-complete.ready { border-color: var(--ok); color: var(--white); background: rgba(63, 181, 107, 0.18); }
+.tiq-history { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.tiq-history table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.tiq-history th { padding: 0.75rem 1rem; color: var(--text-3); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-align: left; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+.tiq-history td { padding: 0.7rem 1rem; color: var(--text-2); border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.tiq-history td strong { color: var(--white); }

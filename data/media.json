@@ -1,4 +1,4 @@
 {
-  "_readme": "Videos and files shown in the Hub. Each key is a place in the Hub; each entry is one video. Use either dropboxPath (a file in the SGA Dropbox) or url (any link). Keys: concept/w01 … concept/w30, indicator/<position>/<sub-moment>/<indicator>, differential/<position>/<n>.",
+  "_readme": "Videos and files shown in the Hub. Each key is a place in the Hub; each entry is one video. Use either dropboxPath (a file in the SGA Dropbox) or url (any link). Keys: concept/w01 … concept/w30, indicator/<position>/<sub-moment>/<indicator>, differential/<position>/<n>, iq/<question id>, report/individual/<post-game|x-ray|reference|pre-game>, report/team/<post-game|pre-game> (use kind \"document\" for PDFs).",
   "items": {}
 }

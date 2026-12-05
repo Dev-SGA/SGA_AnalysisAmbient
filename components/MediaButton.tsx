@@ -14,13 +14,13 @@ export function collectMedia(index: MediaIndex, key: string) {
     .flatMap(([, v]) => v);
 }
 
-export function MediaButton({ title, items }: { title: string; items: MediaRef[] }) {
+export function MediaButton({ title, items, label }: { title: string; items: MediaRef[]; label?: string }) {
   const [open, setOpen] = useState(false);
   const { t } = useLang();
   return (
     <>
       <button type="button" className={`media-btn ${items.length ? "has" : ""}`} onClick={(e) => { e.stopPropagation(); setOpen(true); }}>
-        <Icon name="play" size={13} /> {t("ind.videos")} <em>{items.length}</em>
+        <Icon name="play" size={13} /> {label ?? t("ind.videos")} <em>{items.length}</em>
       </button>
       {open ? <MediaDialog title={title} items={items} onClose={() => setOpen(false)} /> : null}
     </>
