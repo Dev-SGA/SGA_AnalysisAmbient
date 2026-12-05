@@ -64,6 +64,35 @@
 
 .topbar-logout:hover { color: var(--white); border-color: var(--blue-light); }
 
+/* ---------- Language switch (EN | PT | ES) ---------- */
+
+.topbar-lang {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.topbar-lang button {
+  padding: 0.3rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-3);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.topbar-lang button:hover { color: var(--text); background: rgba(255, 255, 255, 0.07); }
+.topbar-lang button.active { color: var(--white); background: linear-gradient(135deg, var(--blue), var(--blue-deep)); }
+
 .app-main { min-width: 0; flex: 1; display: flex; flex-direction: column; }
 
 .app-content {
@@ -384,7 +413,7 @@
 @media (max-width: 940px) {
   .topbar { flex-wrap: wrap; row-gap: 0.5rem; }
   .topbar-links { order: 3; flex-basis: 100%; justify-content: flex-start; }
-  .topbar-logout { margin-left: auto; }
+  .topbar-lang { margin-left: auto; }
   .hero-panel, .iq-layout, .login-panel { grid-template-columns: 1fr; }
   .hero-visual { min-height: 200px; }
   .hero-logo { width: 150px; }
@@ -453,3 +482,49 @@
 @media (max-width: 1200px) { .player-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .player-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 440px) { .player-grid { gap: 0.7rem; } .player-card-info strong { font-size: 1rem; } }
+
+/* ---------- Videos (button + popup) ---------- */
+
+.media-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-3);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+.media-btn em { font-style: normal; opacity: 0.8; }
+.media-btn:hover { border-color: var(--blue-light); color: var(--white); }
+.media-btn.has { border-color: var(--line-strong); color: var(--blue-light); }
+
+.media-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1.2rem; background: rgba(2, 12, 18, 0.78); backdrop-filter: blur(6px); }
+.media-dialog { width: min(960px, 100%); max-height: 92vh; overflow: auto; display: grid; gap: 1rem; padding: 1.4rem; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface-solid); box-shadow: var(--shadow); }
+.media-dialog > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.media-dialog h3 { margin: 0.2rem 0 0; font-size: 1.25rem; font-weight: 800; }
+.media-body { display: grid; gap: 0.8rem; }
+.media-player { aspect-ratio: 16 / 9; min-height: 0; overflow: hidden; }
+.media-player video, .media-player iframe { width: 100%; height: 100%; border: 0; background: #000; }
+.media-list { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+.media-list button { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.55rem 0.7rem; border: 1px solid transparent; border-radius: 10px; background: rgba(255, 255, 255, 0.04); color: var(--text-2); font: inherit; text-align: left; cursor: pointer; }
+.media-list button:hover, .media-list button.active { border-color: var(--blue-light); color: var(--white); }
+
+/* ---------- Indicator browser additions ---------- */
+
+.ind-tabs-sub { margin-top: -0.4rem; }
+.ind-tabs-sub button { font-size: 0.9rem; }
+.ind-sm-diff > header { border-top-color: var(--warn); }
+.ind-macro > header .media-btn { margin-right: 0.3rem; }
+.ind-aspect li .media-btn { margin-left: auto; }
+
+/* ---------- General concepts ---------- */
+
+.concept-text { margin: 0; color: var(--text-2); }
+.lib-folder > header .media-btn { align-self: center; }

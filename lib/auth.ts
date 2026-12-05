@@ -1,5 +1,9 @@
-export const AUTH_COOKIE = "sga_analysis_session";
+import type { Role } from "@/lib/users";
+
+export const AUTH_COOKIE = "sga_hub_session";
 export const SESSION_DURATION_MS = 1000 * 60 * 60 * 12;
+
+export type Session = { email: string; role: Role; expiresAt: number };
 
 const encoder = new TextEncoder();
 
@@ -25,19 +29,30 @@ async function sign(value: string) {
   return toHex(signature);
 }
 
-export async function createSessionToken() {
+const ROLES: Role[] = ["director", "coordinator", "analyst"];
+
+export async function createSessionToken(email: string, role: Role) {
   const expiresAt = Date.now() + SESSION_DURATION_MS;
-  const payload = String(expiresAt);
+  const payload = `${expiresAt}~${encodeURIComponent(email)}~${role}`;
   return `${payload}.${await sign(payload)}`;
 }
 
+export async function readSessionToken(token?: string): Promise<Session | null> {
+  if (!token) return null;
+  const dot = token.lastIndexOf(".");
+  if (dot < 0) return null;
+  const payload = token.slice(0, dot);
+  const signature = token.slice(dot + 1);
+  const [exp, email, role] = payload.split("~");
+  const expiresAt = Number(exp);
+  if (!Number.isFinite(expiresAt) || expiresAt < Date.now()) return null;
+  if (!ROLES.includes(role as Role)) return null;
+  if ((await sign(payload)) !== signature) return null;
+  return { email: decodeURIComponent(email ?? ""), role: role as Role, expiresAt };
+}
+
 export async function verifySessionToken(token?: string) {
-  if (!token) return false;
-  const [payload, signature] = token.split(".");
-  if (!payload || !signature) return false;
-  const expiresAt = Number(payload);
-  if (!Number.isFinite(expiresAt) || expiresAt < Date.now()) return false;
-  return (await sign(payload)) === signature;
+  return !!(await readSessionToken(token));
 }
 
 export function sanitizeNextPath(value: string | null | undefined) {

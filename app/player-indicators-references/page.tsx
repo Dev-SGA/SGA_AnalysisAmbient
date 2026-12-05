@@ -1,23 +1,30 @@
-import { IndicatorManager } from "@/components/IndicatorManager";
+import { IndicatorBrowser } from "@/components/IndicatorBrowser";
 import { PageHeader } from "@/components/PageHeader";
+import type { MediaIndex } from "@/components/MediaButton";
+import { t } from "@/lib/i18n";
+import { INDICATOR_SOURCE } from "@/lib/indicators";
+import { getLang } from "@/lib/lang-server";
+import { mediaIndex } from "@/lib/media";
 
-export default function PlayerIndicatorsReferencesPage() {
+export default async function PlayerIndicatorsReferencesPage() {
+  const lang = await getLang();
+  const media: MediaIndex = mediaIndex();
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Methodology library"
-        title="Player Indicators References"
-        description="The full SGA indicator bank by position — sub-moment, indicator, aspect and sub-indicator. Add or remove any stage."
-        meta="Source: SGA_Indicadores_por_Posicao.xlsx"
+        eyebrow={t("page.indicators.eyebrow", lang)}
+        title={t("label.indicators", lang)}
+        description={t("page.indicators.desc", lang)}
+        meta={`${t("ind.source", lang)}: ${INDICATOR_SOURCE}`}
       />
-      <IndicatorManager />
+      <IndicatorBrowser media={media} />
       <section className="section-block">
         <div className="section-heading">
-          <p className="eyebrow">Visual reference</p>
-          <h2>Interactive mind map</h2>
+          <p className="eyebrow">{t("page.indicators.mapEyebrow", lang)}</p>
+          <h2>{t("page.indicators.mapTitle", lang)}</h2>
         </div>
         <div className="embed-panel mindmap-embed">
-          <iframe src="/references/sga-indicator-mindmap.html" title="SGA player indicators mind map" />
+          <iframe src="/references/sga-profile-scouting-map.html" title="SGA Profile Scouting Map" />
         </div>
       </section>
     </div>

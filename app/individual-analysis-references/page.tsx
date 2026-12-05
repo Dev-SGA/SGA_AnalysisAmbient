@@ -1,5 +1,7 @@
 import { PageHeader } from "@/components/PageHeader";
 import { ReferenceLibrary } from "@/components/ReferenceLibrary";
+import { t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
 
 const folders = [
   { name: "Game moments", description: "Defending, pressing, building and final third — individual reading of each moment." },
@@ -8,14 +10,15 @@ const folders = [
   { name: "Report templates", description: "Game reports, season reviews and development plans." },
 ];
 
-export default function IndividualAnalysisReferencesPage() {
+export default async function IndividualAnalysisReferencesPage() {
+  const lang = await getLang();
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Session material"
-        title="Individual Analysis References"
-        description="The individual-analysis references we keep in the Drive, organised in folders to use during sessions."
-        meta="Library"
+        eyebrow={t("page.individual.eyebrow", lang)}
+        title={t("label.individual", lang)}
+        description={t("page.individual.desc", lang)}
+        meta={t("page.library.meta", lang)}
       />
       <ReferenceLibrary storageKey="sga-refs-individual-v1" seed={folders} hint="· paste the Drive link of each reference" />
     </div>

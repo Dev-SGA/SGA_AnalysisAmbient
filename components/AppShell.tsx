@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Icon } from "@/components/Icon";
-import { NAV_ITEMS } from "@/lib/navigation";
+import { NAV_ITEMS, navKey } from "@/lib/navigation";
+import { LangSwitch } from "@/components/LangSwitch";
+import { useLang } from "@/components/LangProvider";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -14,6 +16,7 @@ function isActive(pathname: string, href: string) {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
   const navRef = useRef<HTMLElement>(null);
+  const { t } = useLang();
 
   useEffect(() => {
     navRef.current?.querySelector<HTMLElement>("a.active")?.scrollIntoView({ inline: "center", block: "nearest" });
@@ -37,17 +40,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  title={item.label}
+                  title={t(navKey(item, "label"))}
                   className={active ? "active" : ""}
                   aria-current={active ? "page" : undefined}
                 >
-                  {item.nav}
+                  {t(navKey(item, "nav"))}
                 </Link>
               );
             })}
           </nav>
 
-          <a href="/api/logout" className="topbar-logout" title="Sign out" aria-label="Sign out">
+          <LangSwitch />
+
+          <a href="/api/logout" className="topbar-logout" title={t("shell.signout")} aria-label={t("shell.signout")}>
             <Icon name="logout" size={18} />
           </a>
         </header>

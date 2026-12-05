@@ -1,20 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { AppShell } from "@/components/AppShell";
+import { LangProvider } from "@/components/LangProvider";
+import { getLang } from "@/lib/lang-server";
 import "./globals.css";
 import "./app.css";
 
 export const metadata: Metadata = {
-  title: "SGA Analysis Environment",
-  description: "Central hub for SGA player analysis, dashboards, references and performance services.",
+  title: "SGA Hub",
+  description: "SGA Performance internal hub for player analysis, dashboards, references and performance services.",
 };
 
 export const viewport: Viewport = {
   themeColor: "#072334",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -25,7 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link href="https://fonts.cdnfonts.com/css/good-times-2" rel="stylesheet" />
       </head>
       <body>
-        <AppShell>{children}</AppShell>
+        <LangProvider lang={lang}>
+          <AppShell>{children}</AppShell>
+        </LangProvider>
       </body>
     </html>
   );

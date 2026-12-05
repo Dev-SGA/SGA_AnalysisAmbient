@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prebuild": "node scripts/indicators-from-map.mjs",
+    "predev": "node scripts/indicators-from-map.mjs"
   },
   "dependencies": {
     "next": "^15.1.0",

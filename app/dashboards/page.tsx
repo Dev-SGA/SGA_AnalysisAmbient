@@ -1,28 +1,36 @@
 import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
 import { ATHLETE_DASHBOARDS } from "@/lib/dashboards";
+import { t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
+import { getSession } from "@/lib/session";
+import { canSeePlayer } from "@/lib/users";
 
-export default function DashboardsPage() {
-  const totalMatches = ATHLETE_DASHBOARDS.reduce((sum, dashboard) => sum + dashboard.matches, 0);
+export default async function DashboardsPage() {
+  const lang = await getLang();
+  const session = await getSession();
+  const visible = ATHLETE_DASHBOARDS.filter((d) => session && canSeePlayer(session, d.slug));
+  const totalMatches = visible.reduce((sum, dashboard) => sum + dashboard.matches, 0);
 
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Athlete intelligence"
-        title="Dashboards"
-        description="Click an athlete to open his stats dashboard — match-by-match numbers, clips and season totals."
-        meta={`${ATHLETE_DASHBOARDS.length} athletes · ${totalMatches} matches`}
+        eyebrow={t("page.dashboards.eyebrow", lang)}
+        title={t("label.dashboards", lang)}
+        description={t("page.dashboards.desc", lang)}
+        meta={`${visible.length} ${t("page.dashboards.athletes", lang)} · ${totalMatches} ${t("page.dashboards.matches", lang)}`}
       />
 
       <section className="player-grid">
-        {ATHLETE_DASHBOARDS.map((d) => (
+        {visible.length === 0 ? <p className="lib-empty">{t("page.dashboards.none", lang)}</p> : null}
+        {visible.map((d) => (
           <a
             key={d.slug}
             href={d.deploymentUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="player-card"
-            aria-label={`Open ${d.athlete} dashboard`}
+            aria-label={`${t("page.dashboards.open", lang)}: ${d.athlete}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={d.photo} alt={d.athlete} loading="lazy" />
@@ -30,7 +38,7 @@ export default function DashboardsPage() {
             <span className="player-card-info">
               <strong>{d.athlete}</strong>
               <small>{d.club}</small>
-              <em>{d.matches} {d.matches === 1 ? "match" : "matches"}</em>
+              <em>{d.matches} {d.matches === 1 ? t("page.dashboards.match", lang) : t("page.dashboards.matches", lang)}</em>
             </span>
           </a>
         ))}

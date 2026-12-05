@@ -1,5 +1,7 @@
 import { PageHeader } from "@/components/PageHeader";
 import { ReferenceLibrary } from "@/components/ReferenceLibrary";
+import { t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
 
 const folders = [
   { name: "Principles of play", description: "Team identity and principles for each phase." },
@@ -8,14 +10,15 @@ const folders = [
   { name: "Set pieces", description: "Attacking and defending set-piece references." },
 ];
 
-export default function TeamAnalysisReferencesPage() {
+export default async function TeamAnalysisReferencesPage() {
+  const lang = await getLang();
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Session material"
-        title="Team Analysis References"
-        description="The team-analysis references we keep in the Drive, organised in folders to use during sessions."
-        meta="Library"
+        eyebrow={t("page.team.eyebrow", lang)}
+        title={t("label.team", lang)}
+        description={t("page.team.desc", lang)}
+        meta={t("page.library.meta", lang)}
       />
       <ReferenceLibrary storageKey="sga-refs-team-v1" seed={folders} hint="· paste the Drive link of each reference" />
     </div>

@@ -1,0 +1,189 @@
+// Interface text in English, Portuguese and Spanish.
+// English is the default and the company's first language.
+// Spanish and Portuguese here are drafts for SGA to review.
+
+export type Lang = "en" | "pt" | "es";
+export const LANGS: Lang[] = ["en", "pt", "es"];
+export const LANG_COOKIE = "sga_lang";
+
+export type Localized = { en: string; pt?: string; es?: string };
+
+/** Pick the text for a language, falling back to English when a translation is missing. */
+export function L(text: Localized | string | undefined, lang: Lang): string {
+  if (!text) return "";
+  if (typeof text === "string") return text;
+  return text[lang] || text.en;
+}
+
+export function parseLang(value: string | undefined | null): Lang {
+  return value === "pt" || value === "es" ? value : "en";
+}
+
+const T = {
+  // Navigation (short label in the top bar, full label in cards and page titles)
+  "nav.home": { en: "Home", pt: "Início", es: "Inicio" },
+  "nav.sessions": { en: "Sessions", pt: "Sessões", es: "Sesiones" },
+  "nav.dashboards": { en: "Dashboards", pt: "Dashboards", es: "Dashboards" },
+  "nav.concepts": { en: "General Concepts", pt: "Conceitos Gerais", es: "Conceptos Generales" },
+  "nav.indicators": { en: "Player Indicators", pt: "Indicadores", es: "Indicadores" },
+  "nav.individual": { en: "Individual Refs", pt: "Refs Individuais", es: "Refs Individuales" },
+  "nav.team": { en: "Team Refs", pt: "Refs de Equipe", es: "Refs de Equipo" },
+  "nav.iq": { en: "Tactical IQ", pt: "QI Tático", es: "CI Táctico" },
+  "nav.services": { en: "Hub Services", pt: "Serviços", es: "Servicios" },
+  "nav.achievements": { en: "Achievements", pt: "Conquistas", es: "Logros" },
+
+  "label.home": { en: "Home", pt: "Início", es: "Inicio" },
+  "label.sessions": { en: "Sessions", pt: "Sessões", es: "Sesiones" },
+  "label.dashboards": { en: "Dashboards", pt: "Dashboards", es: "Dashboards" },
+  "label.concepts": { en: "General Concepts", pt: "Conceitos Gerais", es: "Conceptos Generales" },
+  "label.indicators": { en: "Player Indicators References", pt: "Referências de Indicadores", es: "Referencias de Indicadores" },
+  "label.individual": { en: "Individual Analysis References", pt: "Referências de Análise Individual", es: "Referencias de Análisis Individual" },
+  "label.team": { en: "Team Analysis References", pt: "Referências de Análise de Equipe", es: "Referencias de Análisis de Equipo" },
+  "label.iq": { en: "Tactical IQ Test", pt: "Teste de QI Tático", es: "Test de CI Táctico" },
+  "label.services": { en: "SGA Hub Services", pt: "Serviços SGA Hub", es: "Servicios SGA Hub" },
+  "label.achievements": { en: "SGA Player Achievements", pt: "Conquistas dos Atletas SGA", es: "Logros de los Atletas SGA" },
+
+  "desc.home": { en: "Every section of the Hub in one place.", pt: "Todas as seções do Hub em um só lugar.", es: "Todas las secciones del Hub en un solo lugar." },
+  "desc.sessions": { en: "Future access to the session folders.", pt: "Acesso futuro às pastas das sessões.", es: "Acceso futuro a las carpetas de las sesiones." },
+  "desc.dashboards": { en: "Athlete stats dashboards, one per player.", pt: "Dashboards de estatísticas, um por atleta.", es: "Dashboards de estadísticas, uno por atleta." },
+  "desc.concepts": { en: "The 30-week tactical development journey — one concept per week.", pt: "A jornada de desenvolvimento tático de 30 semanas — um conceito por semana.", es: "El recorrido de desarrollo táctico de 30 semanas — un concepto por semana." },
+  "desc.indicators": { en: "The SGA indicator bank by position and profile, with reference videos.", pt: "O banco de indicadores SGA por posição e perfil, com vídeos de referência.", es: "El banco de indicadores SGA por posición y perfil, con videos de referencia." },
+  "desc.individual": { en: "Reference material for individual analysis, ready for sessions.", pt: "Material de referência para análise individual, pronto para as sessões.", es: "Material de referencia para el análisis individual, listo para las sesiones." },
+  "desc.team": { en: "Reference material for team analysis, ready for sessions.", pt: "Material de referência para análise de equipe, pronto para as sessões.", es: "Material de referencia para el análisis de equipo, listo para las sesiones." },
+  "desc.iq": { en: "Study guide for athletes: real plays and tactical questions.", pt: "Guia de estudo para atletas: lances reais e perguntas táticas.", es: "Guía de estudio para atletas: jugadas reales y preguntas tácticas." },
+  "desc.services": { en: "Examples of the services SGA delivers.", pt: "Exemplos dos serviços que a SGA entrega.", es: "Ejemplos de los servicios que ofrece SGA." },
+  "desc.achievements": { en: "Athletes who reached a pro or national team.", pt: "Atletas que chegaram a um time profissional ou à seleção.", es: "Atletas que llegaron a un equipo profesional o a la selección." },
+
+  "cta.home": { en: "Home", pt: "Início", es: "Inicio" },
+  "cta.sessions": { en: "Open sessions", pt: "Abrir sessões", es: "Abrir sesiones" },
+  "cta.dashboards": { en: "Open dashboards", pt: "Abrir dashboards", es: "Abrir dashboards" },
+  "cta.concepts": { en: "Open the journey", pt: "Abrir a jornada", es: "Abrir el recorrido" },
+  "cta.indicators": { en: "Explore indicators", pt: "Explorar indicadores", es: "Explorar indicadores" },
+  "cta.individual": { en: "Open library", pt: "Abrir biblioteca", es: "Abrir biblioteca" },
+  "cta.team": { en: "Open library", pt: "Abrir biblioteca", es: "Abrir biblioteca" },
+  "cta.iq": { en: "Start studying", pt: "Começar a estudar", es: "Empezar a estudiar" },
+  "cta.services": { en: "See services", pt: "Ver serviços", es: "Ver servicios" },
+  "cta.achievements": { en: "See athletes", pt: "Ver atletas", es: "Ver atletas" },
+
+  // Shell and login
+  "shell.signout": { en: "Sign out", pt: "Sair", es: "Cerrar sesión" },
+  "shell.language": { en: "Language", pt: "Idioma", es: "Idioma" },
+  "login.eyebrow": { en: "SGA Hub", pt: "SGA Hub", es: "SGA Hub" },
+  "login.title": { en: "Sign in", pt: "Entrar", es: "Iniciar sesión" },
+  "login.sub": { en: "Access dashboards, references and performance services.", pt: "Acesse dashboards, referências e serviços de performance.", es: "Accede a dashboards, referencias y servicios de rendimiento." },
+  "login.user": { en: "Email or username", pt: "E-mail ou usuário", es: "Correo o usuario" },
+  "login.password": { en: "Password", pt: "Senha", es: "Contraseña" },
+  "login.error": { en: "Invalid username or password.", pt: "Usuário ou senha inválidos.", es: "Usuario o contraseña no válidos." },
+  "login.button": { en: "Enter the Hub", pt: "Entrar no Hub", es: "Entrar al Hub" },
+  "login.hint": { en: "Prototype access:", pt: "Acesso de protótipo:", es: "Acceso de prototipo:" },
+
+  // Home
+  "home.eyebrow": { en: "SGA Performance · Hub", pt: "SGA Performance · Hub", es: "SGA Performance · Hub" },
+  "home.title1": { en: "Data-driven football", pt: "Análise de futebol", es: "Análisis de fútbol" },
+  "home.title2": { en: "analysis, in one place.", pt: "guiada por dados, em um só lugar.", es: "basado en datos, en un solo lugar." },
+  "home.lede": {
+    en: "Dashboards, indicators, references and tactical learning — everything SGA uses to unlock the full potential of each player.",
+    pt: "Dashboards, indicadores, referências e aprendizado tático — tudo o que a SGA usa para liberar todo o potencial de cada atleta.",
+    es: "Dashboards, indicadores, referencias y aprendizaje táctico — todo lo que SGA usa para desarrollar el máximo potencial de cada atleta.",
+  },
+  "home.explore": { en: "Explore dashboards", pt: "Explorar dashboards", es: "Explorar dashboards" },
+  "home.iq": { en: "Tactical IQ study guide", pt: "Guia de estudo de QI Tático", es: "Guía de estudio de CI Táctico" },
+  "home.stat.dashboards": { en: "Athlete dashboards", pt: "Dashboards de atletas", es: "Dashboards de atletas" },
+  "home.stat.positions": { en: "Positions mapped", pt: "Posições mapeadas", es: "Posiciones mapeadas" },
+  "home.stat.indicators": { en: "Sub-indicators in the bank", pt: "Sub-indicadores no banco", es: "Subindicadores en el banco" },
+  "home.stat.sections": { en: "Sections", pt: "Seções", es: "Secciones" },
+  "home.highlights": { en: "Highlights", pt: "Destaques", es: "Destacados" },
+  "home.start": { en: "Start here", pt: "Comece aqui", es: "Empieza aquí" },
+  "home.else": { en: "Everything else", pt: "Todo o resto", es: "Todo lo demás" },
+  "home.more": { en: "More sections", pt: "Mais seções", es: "Más secciones" },
+
+  // Page headers
+  "page.sessions.eyebrow": { en: "Analysis workspace", pt: "Espaço de análise", es: "Espacio de análisis" },
+  "page.sessions.desc": { en: "Coming soon: direct access to the session folders.", pt: "Em breve: acesso direto às pastas das sessões.", es: "Próximamente: acceso directo a las carpetas de las sesiones." },
+  "page.sessions.meta": { en: "Coming soon", pt: "Em breve", es: "Próximamente" },
+  "page.sessions.emptyTitle": { en: "Session folders will live here", pt: "As pastas das sessões ficarão aqui", es: "Las carpetas de las sesiones estarán aquí" },
+  "page.sessions.emptyText": { en: "Each session will open its own folder with material, clips and notes. Nothing is connected yet.", pt: "Cada sessão abrirá sua própria pasta com material, clipes e anotações. Nada está conectado ainda.", es: "Cada sesión abrirá su propia carpeta con material, clips y notas. Todavía no hay nada conectado." },
+
+  "page.dashboards.eyebrow": { en: "Athlete intelligence", pt: "Inteligência do atleta", es: "Inteligencia del atleta" },
+  "page.dashboards.desc": { en: "Click an athlete to open his stats dashboard — match-by-match numbers, clips and season totals.", pt: "Clique em um atleta para abrir o dashboard — números por jogo, clipes e totais da temporada.", es: "Haz clic en un atleta para abrir su dashboard — números por partido, clips y totales de la temporada." },
+  "page.dashboards.athletes": { en: "athletes", pt: "atletas", es: "atletas" },
+  "page.dashboards.matches": { en: "matches", pt: "jogos", es: "partidos" },
+  "page.dashboards.match": { en: "match", pt: "jogo", es: "partido" },
+  "page.dashboards.open": { en: "Open dashboard", pt: "Abrir dashboard", es: "Abrir dashboard" },
+  "page.dashboards.none": { en: "No athletes are assigned to you yet.", pt: "Nenhum atleta foi atribuído a você ainda.", es: "Todavía no tienes atletas asignados." },
+
+  "page.concepts.eyebrow": { en: "Tactical Academy", pt: "Academia Tática", es: "Academia Táctica" },
+  "page.concepts.desc": {
+    en: "The Player Tactical Development Journey: 30 weeks, 6 progressive stages, one concept per week.",
+    pt: "A Jornada de Desenvolvimento Tático do Atleta: 30 semanas, 6 etapas progressivas, um conceito por semana.",
+    es: "El Recorrido de Desarrollo Táctico del Atleta: 30 semanas, 6 etapas progresivas, un concepto por semana.",
+  },
+  "page.concepts.meta": { en: "30 weeks · 6 stages", pt: "30 semanas · 6 etapas", es: "30 semanas · 6 etapas" },
+  "page.concepts.stage": { en: "Stage", pt: "Etapa", es: "Etapa" },
+  "page.concepts.weeks": { en: "Weeks", pt: "Semanas", es: "Semanas" },
+  "page.concepts.week": { en: "Week", pt: "Semana", es: "Semana" },
+  "page.concepts.outcome": { en: "Expected learning outcome", pt: "Resultado de aprendizagem esperado", es: "Resultado de aprendizaje esperado" },
+
+  "page.indicators.eyebrow": { en: "Methodology library", pt: "Biblioteca de metodologia", es: "Biblioteca de metodología" },
+  "page.indicators.desc": {
+    en: "The SGA indicator bank by position and profile — sub-moment, indicator, aspect and sub-indicator. Each indicator opens its reference videos.",
+    pt: "O banco de indicadores SGA por posição e perfil — submomento, indicador, aspecto e sub-indicador. Cada indicador abre seus vídeos de referência.",
+    es: "El banco de indicadores SGA por posición y perfil — submomento, indicador, aspecto y subindicador. Cada indicador abre sus videos de referencia.",
+  },
+  "page.indicators.mapEyebrow": { en: "Visual reference", pt: "Referência visual", es: "Referencia visual" },
+  "page.indicators.mapTitle": { en: "Interactive mind map", pt: "Mapa mental interativo", es: "Mapa mental interactivo" },
+
+  "page.individual.eyebrow": { en: "Session material", pt: "Material de sessão", es: "Material de sesión" },
+  "page.individual.desc": { en: "The individual-analysis references we keep in the Drive, organised in folders to use during sessions.", pt: "As referências de análise individual que mantemos no Drive, organizadas em pastas para usar nas sessões.", es: "Las referencias de análisis individual que guardamos en el Drive, organizadas en carpetas para usar en las sesiones." },
+  "page.team.eyebrow": { en: "Session material", pt: "Material de sessão", es: "Material de sesión" },
+  "page.team.desc": { en: "The team-analysis references we keep in the Drive, organised in folders to use during sessions.", pt: "As referências de análise de equipe que mantemos no Drive, organizadas em pastas para usar nas sessões.", es: "Las referencias de análisis de equipo que guardamos en el Drive, organizadas en carpetas para usar en las sesiones." },
+  "page.library.meta": { en: "Library", pt: "Biblioteca", es: "Biblioteca" },
+  "page.iq.eyebrow": { en: "Athlete learning", pt: "Aprendizado do atleta", es: "Aprendizaje del atleta" },
+  "page.iq.desc": { en: "A study guide for athletes: real plays and questions to build tactical knowledge across every moment of the game.", pt: "Um guia de estudo para atletas: lances reais e perguntas para construir conhecimento tático em todos os momentos do jogo.", es: "Una guía de estudio para atletas: jugadas reales y preguntas para construir conocimiento táctico en cada momento del juego." },
+  "page.iq.meta": { en: "Study guide", pt: "Guia de estudo", es: "Guía de estudio" },
+  "page.services.eyebrow": { en: "What we deliver", pt: "O que entregamos", es: "Lo que ofrecemos" },
+  "page.services.desc": { en: "Examples of the services SGA offers to athletes, families and clubs.", pt: "Exemplos dos serviços que a SGA oferece a atletas, famílias e clubes.", es: "Ejemplos de los servicios que SGA ofrece a atletas, familias y clubes." },
+  "page.services.count": { en: "services", pt: "serviços", es: "servicios" },
+  "page.achievements.eyebrow": { en: "Player recognition", pt: "Reconhecimento dos atletas", es: "Reconocimiento de los atletas" },
+  "page.achievements.desc": { en: "Athletes who reached a professional or national team.", pt: "Atletas que chegaram a um time profissional ou à seleção.", es: "Atletas que llegaron a un equipo profesional o a la selección." },
+  "page.achievements.count": { en: "athletes", pt: "atletas", es: "atletas" },
+  "page.achievements.reached": { en: "Reached", pt: "Chegaram", es: "Llegaron" },
+  "page.achievements.pro": { en: "Professional team", pt: "Time profissional", es: "Equipo profesional" },
+  "page.achievements.national": { en: "National team", pt: "Seleção", es: "Selección" },
+  "page.achievements.empty": { en: "Athlete photos will appear here.", pt: "As fotos dos atletas aparecerão aqui.", es: "Las fotos de los atletas aparecerán aquí." },
+
+  // Indicator browser
+  "ind.search": { en: "Search indicators…", pt: "Buscar indicadores…", es: "Buscar indicadores…" },
+  "ind.expand": { en: "Expand all", pt: "Expandir tudo", es: "Expandir todo" },
+  "ind.collapse": { en: "Collapse all", pt: "Recolher tudo", es: "Contraer todo" },
+  "ind.how": { en: "How it works", pt: "Como funciona", es: "Cómo funciona" },
+  "ind.hide": { en: "Hide", pt: "Ocultar", es: "Ocultar" },
+  "ind.profile": { en: "Profile", pt: "Perfil", es: "Perfil" },
+  "ind.differential": { en: "Differential indicators", pt: "Indicadores diferenciais", es: "Indicadores diferenciales" },
+  "ind.differentialSub": { en: "The rare actions that separate a player at this position.", pt: "As ações raras que diferenciam um atleta nesta posição.", es: "Las acciones poco comunes que distinguen a un atleta en esta posición." },
+  "ind.indicators": { en: "indicators", pt: "indicadores", es: "indicadores" },
+  "ind.subIndicators": { en: "sub-indicators", pt: "sub-indicadores", es: "subindicadores" },
+  "ind.subMoments": { en: "sub-moments", pt: "submomentos", es: "submomentos" },
+  "ind.inPosition": { en: "unique in this position", pt: "únicos nesta posição", es: "únicos en esta posición" },
+  "ind.videos": { en: "Videos", pt: "Vídeos", es: "Videos" },
+  "ind.source": { en: "Source", pt: "Fonte", es: "Fuente" },
+  "ind.esPending": { en: "", pt: "", es: "Los nombres de los indicadores se muestran en inglés hasta que se complete la traducción al español." },
+  "ind.guide1": { en: "Pick a position, then the profile the player is being asked to play. Each profile shows only the indicators that define it.", pt: "Escolha uma posição e depois o perfil que o atleta está sendo chamado a jogar. Cada perfil mostra apenas os indicadores que o definem.", es: "Elige una posición y luego el perfil que se le pide jugar al atleta. Cada perfil muestra solo los indicadores que lo definen." },
+  "ind.guide2": { en: "Each indicator opens into its Cognitive aspects (the read, the preparation, the choice) and Motor aspects (the execution itself).", pt: "Cada indicador se abre em aspectos Cognitivos (a leitura, a preparação, a escolha) e Motores (a execução em si).", es: "Cada indicador se abre en aspectos Cognitivos (la lectura, la preparación, la decisión) y Motores (la ejecución en sí)." },
+  "ind.guide3": { en: "An indicator relevant to two profiles appears under both — and shares the same reference videos.", pt: "Um indicador relevante para dois perfis aparece nos dois — e compartilha os mesmos vídeos de referência.", es: "Un indicador relevante para dos perfiles aparece en ambos — y comparte los mismos videos de referencia." },
+  "ind.note": { en: "The indicator bank comes from the SGA Profile Map workbook. To change it, update the workbook and the Hub is rebuilt from it.", pt: "O banco de indicadores vem da planilha SGA Profile Map. Para alterá-lo, atualize a planilha e o Hub é reconstruído a partir dela.", es: "El banco de indicadores proviene de la planilla SGA Profile Map. Para cambiarlo, se actualiza la planilla y el Hub se reconstruye a partir de ella." },
+
+  // Media
+  "media.title": { en: "Reference videos", pt: "Vídeos de referência", es: "Videos de referencia" },
+  "media.none": { en: "No videos have been added here yet.", pt: "Nenhum vídeo foi adicionado aqui ainda.", es: "Todavía no se han agregado videos aquí." },
+  "media.loading": { en: "Loading…", pt: "Carregando…", es: "Cargando…" },
+  "media.close": { en: "Close", pt: "Fechar", es: "Cerrar" },
+  "media.error": { en: "This video could not be loaded.", pt: "Não foi possível carregar este vídeo.", es: "No se pudo cargar este video." },
+} as const;
+
+export type TKey = keyof typeof T;
+
+export function t(key: TKey, lang: Lang): string {
+  const v = T[key] as Localized;
+  return v[lang] || v.en;
+}

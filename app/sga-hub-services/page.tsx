@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
+import { t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
 
 const services: {
   title: string;
@@ -51,14 +53,15 @@ const services: {
   },
 ];
 
-export default function SgaHubServicesPage() {
+export default async function SgaHubServicesPage() {
+  const lang = await getLang();
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="What we deliver"
-        title="SGA Hub Services"
-        description="Examples of the services SGA offers to athletes, families and clubs."
-        meta={`${services.length} services`}
+        eyebrow={t("page.services.eyebrow", lang)}
+        title={t("label.services", lang)}
+        description={t("page.services.desc", lang)}
+        meta={`${services.length} ${t("page.services.count", lang)}`}
       />
       <section className="service-grid">
         {services.map((s) => (

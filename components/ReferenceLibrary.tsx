@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { useLocalStorage } from "@/components/useLocalStorage";
-import { uid } from "@/lib/indicators";
+import { uid } from "@/lib/uid";
 
 type Item = { id: string; title: string; url: string; note: string };
 type Folder = { id: string; name: string; description: string; items: Item[] };

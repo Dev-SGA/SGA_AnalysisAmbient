@@ -6,3 +6,6 @@ out
 .env
 *.tsbuildinfo
 .DS_Store
+
+# generated before every build from public/references/sga-profile-scouting-map.html
+/data/indicators.json

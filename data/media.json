@@ -1,0 +1,4 @@
+{
+  "_readme": "Videos and files shown in the Hub. Each key is a place in the Hub; each entry is one video. Use either dropboxPath (a file in the SGA Dropbox) or url (any link). Keys: concept/w01 … concept/w30, indicator/<position>/<sub-moment>/<indicator>, differential/<position>/<n>.",
+  "items": {}
+}
