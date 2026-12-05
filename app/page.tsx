@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { HeroBrain } from "@/components/HeroBrain";
 import { ATHLETE_DASHBOARDS } from "@/lib/dashboards";
 import { NAV_ITEMS, navKey } from "@/lib/navigation";
 import { INDICATOR_POSITIONS, TOTAL_UNIQUE_SUB_INDICATORS } from "@/lib/indicators";
@@ -32,7 +31,6 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">
-          <HeroBrain />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/sga-vertical-white.png" alt="" className="hero-logo" />
         </div>

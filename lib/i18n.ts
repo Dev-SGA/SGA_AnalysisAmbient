@@ -90,8 +90,8 @@ const T = {
 
   // Home
   "home.eyebrow": { en: "SGA Performance · Hub", pt: "SGA Performance · Hub", es: "SGA Performance · Hub" },
-  "home.title1": { en: "Data-driven football", pt: "Análise de futebol", es: "Análisis de fútbol" },
-  "home.title2": { en: "analysis, in one place.", pt: "guiada por dados, em um só lugar.", es: "basado en datos, en un solo lugar." },
+  "home.title1": { en: "Tactical IQ development", pt: "Desenvolvimento do QI tático", es: "Desarrollo del CI táctico" },
+  "home.title2": { en: "in soccer, in one place.", pt: "no futebol, em um só lugar.", es: "en el fútbol, en un solo lugar." },
   "home.lede": {
     en: "Dashboards, indicators, references and tactical learning — everything SGA uses to unlock the full potential of each player.",
     pt: "Dashboards, indicadores, referências e aprendizado tático — tudo o que a SGA usa para liberar todo o potencial de cada atleta.",
