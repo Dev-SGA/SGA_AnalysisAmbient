@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Icon } from "@/components/Icon";
-import { NAV_ITEMS, navKey } from "@/lib/navigation";
+import { NAV_MENU, navKey } from "@/lib/navigation";
+import { NavDropdown } from "@/components/NavDropdown";
 import { LangSwitch } from "@/components/LangSwitch";
 import { useLang } from "@/components/LangProvider";
 
@@ -19,7 +20,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { t } = useLang();
 
   useEffect(() => {
-    navRef.current?.querySelector<HTMLElement>("a.active")?.scrollIntoView({ inline: "center", block: "nearest" });
+    navRef.current?.querySelector<HTMLElement>("a.active, button.active")?.scrollIntoView({ inline: "center", block: "nearest" });
   }, [pathname]);
 
   if (pathname === "/login") return <>{children}</>;
@@ -34,7 +35,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
 
           <nav className="topbar-links" aria-label="Sections" ref={navRef}>
-            {NAV_ITEMS.map((item) => {
+            {NAV_MENU.map((entry) => {
+              if (entry.type === "group") {
+                return (
+                  <NavDropdown
+                    key={entry.key}
+                    label={t(`group.${entry.key}`)}
+                    items={entry.children}
+                    pathname={pathname}
+                    isActive={isActive}
+                  />
+                );
+              }
+              const item = entry.item;
               const active = isActive(pathname, item.href);
               return (
                 <Link

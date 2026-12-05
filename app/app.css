@@ -540,3 +540,50 @@
 .tiq-history th { padding: 0.75rem 1rem; color: var(--text-3); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-align: left; text-transform: uppercase; border-bottom: 1px solid var(--line); }
 .tiq-history td { padding: 0.7rem 1rem; color: var(--text-2); border-top: 1px solid rgba(255, 255, 255, 0.05); }
 .tiq-history td strong { color: var(--white); }
+
+
+/* ---------- Top bar drop-down groups ---------- */
+
+.topbar-group {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.topbar-group svg { transform: rotate(90deg); transition: transform 0.16s ease; opacity: 0.8; }
+.topbar-group.open svg { transform: rotate(-90deg); }
+.topbar-group:hover, .topbar-group.open { color: var(--text); background: rgba(255, 255, 255, 0.07); }
+.topbar-group.active { color: var(--white); background: linear-gradient(135deg, var(--blue), var(--blue-deep)); }
+
+.topbar-menu {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  gap: 0.25rem;
+  width: 270px;
+  padding: 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface-solid);
+  box-shadow: var(--shadow);
+}
+.topbar-menu a { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.65rem 0.7rem; border-radius: 12px; color: var(--text-2); }
+.topbar-menu a:hover { background: rgba(255, 255, 255, 0.06); color: var(--white); }
+.topbar-menu a.active { background: rgba(41, 124, 193, 0.22); color: var(--white); }
+.topbar-menu strong { display: block; font-size: 0.9rem; font-weight: 700; color: var(--text); }
+.topbar-menu small { display: block; margin-top: 0.1rem; color: var(--text-3); font-size: 0.76rem; line-height: 1.35; }
+.topbar-menu-icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--blue-deep)); color: var(--white); }
+.topbar-links .topbar-menu a { flex: initial; white-space: normal; font-size: inherit; font-weight: 400; border-radius: 12px; padding: 0.65rem 0.7rem; }
+.topbar-links .topbar-menu a.active { background: rgba(41, 124, 193, 0.22); }
+.topbar-menu a > span:last-child { min-width: 0; }

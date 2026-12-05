@@ -69,6 +69,13 @@ const T = {
   "cta.services": { en: "See services", pt: "Ver serviços", es: "Ver servicios" },
   "cta.achievements": { en: "See athletes", pt: "Ver atletas", es: "Ver atletas" },
 
+  // Top bar groups
+  "group.methodology": { en: "SGA Methodology", pt: "Metodologia SGA", es: "Metodología SGA" },
+  "group.references": { en: "Reference Analysis", pt: "Análise de Referências", es: "Análisis de Referencias" },
+  "menu.indicators": { en: "Player Indicators", pt: "Indicadores do Atleta", es: "Indicadores del Atleta" },
+  "menu.individual": { en: "Player References", pt: "Referências do Atleta", es: "Referencias del Atleta" },
+  "menu.team": { en: "Team References", pt: "Referências de Equipe", es: "Referencias de Equipo" },
+
   // Shell and login
   "shell.signout": { en: "Sign out", pt: "Sair", es: "Cerrar sesión" },
   "shell.language": { en: "Language", pt: "Idioma", es: "Idioma" },
