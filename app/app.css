@@ -160,9 +160,10 @@
   padding: 3px;
   overflow-x: auto;
   scrollbar-width: none;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(90, 162, 224, 0.75);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 0 0 1px rgba(41, 124, 193, 0.25), 0 0 14px rgba(56, 152, 236, 0.45), inset 0 0 10px rgba(56, 152, 236, 0.12);
   width: fit-content;
   max-width: 100%;
 }

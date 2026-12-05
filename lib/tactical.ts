@@ -14,7 +14,7 @@ export type TacticalQuestion = {
 };
 
 export const MOMENTS: { name: Moment; summary: string; keys: string[] }[] = [
-  { name: "Defending", summary: "Organised team without the ball.", keys: ["Protect the space behind", "Stay compact between lines", "Control distance in 1v1"] },
+  { name: "Defending", summary: "Organized team without the ball.", keys: ["Protect the space behind", "Stay compact between lines", "Control distance in 1v1"] },
   { name: "Pressing", summary: "Actions to win the ball back.", keys: ["Press with a reason", "Cut passing lanes first", "Jump together as a unit"] },
   { name: "Building", summary: "Exit and progression with the ball.", keys: ["Find the free player", "Scan before receiving", "Break lines with purpose"] },
   { name: "Final third", summary: "Creating and finishing chances.", keys: ["Create numerical superiority", "Time the runs", "Choose the right option, not the hardest"] },
@@ -104,10 +104,10 @@ export const QUESTIONS: TacticalQuestion[] = [
     moment: "Transition",
     position: "Midfielder",
     title: "Losing the ball in midfield",
-    situation: "You lose the ball in the middle third. Three teammates are close, and your back line is still organised.",
+    situation: "You lose the ball in the middle third. Three teammates are close, and your back line is still organized.",
     question: "What is the best reaction?",
     options: ["Stop and wait for the opponent", "Counter-press immediately with the nearest players while others cut the passing lanes", "Everyone sprints back to the box", "Complain to the referee"],
     answer: 1,
-    explanation: "With nearby support, reacting in the first seconds can win the ball back before the opponent organises the counter-attack.",
+    explanation: "With nearby support, reacting in the first seconds can win the ball back before the opponent organizes the counter-attack.",
   },
 ];

@@ -4,13 +4,15 @@ import { PageHeader } from "@/components/PageHeader";
 import { t } from "@/lib/i18n";
 import { getLang } from "@/lib/lang-server";
 
-const services: {
+type Service = {
   title: string;
   icon: IconName;
   description: string;
   includes: string[];
   example?: { href: string; label: string };
-}[] = [
+};
+
+const services: Service[] = [
   {
     title: "Athlete Stats Dashboard",
     icon: "dashboards",
@@ -32,7 +34,7 @@ const services: {
     example: { href: "/player-indicators-references", label: "See the indicator bank" },
   },
   {
-    title: "Tactical IQ Programme",
+    title: "Tactical IQ Program",
     icon: "iq",
     description: "Study guide with plays and questions to build tactical knowledge outside the pitch.",
     includes: ["Questions by game moment", "Explained answers", "Progress tracking"],
@@ -48,10 +50,53 @@ const services: {
   {
     title: "Development Plan",
     icon: "achievements",
-    description: "A personalised plan that follows the athlete from analysis to training and re-evaluation.",
+    description: "A personalized plan that follows the athlete from analysis to training and re-evaluation.",
     includes: ["Goals by priority", "Training focus", "Progress review"],
   },
 ];
+
+const mediaServices: Service[] = [
+  {
+    title: "Player Profile",
+    icon: "individual",
+    description: "A professional athlete profile that presents the player to clubs, colleges and scouts.",
+    includes: ["Bio, position and key data", "Photos and branding", "Season highlights"],
+  },
+  {
+    title: "Game Cards",
+    icon: "image",
+    description: "Branded graphics for each match: line-up, result and the player's key numbers.",
+    includes: ["Pre-game and post-game cards", "Key stats per match", "Ready for social media"],
+  },
+  {
+    title: "Highlights",
+    icon: "play",
+    description: "Edited highlight videos of the athlete's best actions, ready to share.",
+    includes: ["Match or season highlights", "SGA editing and branding", "Formats for social and scouting"],
+  },
+  {
+    title: "Quick Game Recaps",
+    icon: "sessions",
+    description: "A short recap of each game: the result, the key moments and the player's contribution.",
+    includes: ["Fast turnaround after the match", "Key moments and numbers", "Short video or carousel format"],
+  },
+];
+
+function ServiceCard({ s }: { s: Service }) {
+  return (
+    <article className="service-card">
+      <span className="feature-icon"><Icon name={s.icon} size={26} /></span>
+      <h2>{s.title}</h2>
+      <p>{s.description}</p>
+      <ul>{s.includes.map((i) => <li key={i}><Icon name="check" size={14} /> {i}</li>)}</ul>
+      {s.example ? (
+        <Link href={s.example.href} className="button-card">{s.example.label} <Icon name="arrow" size={14} /></Link>
+      ) : (
+        <span className="service-soon">Example coming soon</span>
+      )}
+    </article>
+  );
+}
 
 export default async function SgaHubServicesPage() {
   const lang = await getLang();
@@ -61,22 +106,25 @@ export default async function SgaHubServicesPage() {
         eyebrow={t("page.services.eyebrow", lang)}
         title={t("label.services", lang)}
         description={t("page.services.desc", lang)}
-        meta={`${services.length} ${t("page.services.count", lang)}`}
+        meta={`${services.length + mediaServices.length} ${t("page.services.count", lang)}`}
       />
-      <section className="service-grid">
-        {services.map((s) => (
-          <article className="service-card" key={s.title}>
-            <span className="feature-icon"><Icon name={s.icon} size={26} /></span>
-            <h2>{s.title}</h2>
-            <p>{s.description}</p>
-            <ul>{s.includes.map((i) => <li key={i}><Icon name="check" size={14} /> {i}</li>)}</ul>
-            {s.example ? (
-              <Link href={s.example.href} className="button-card">{s.example.label} <Icon name="arrow" size={14} /></Link>
-            ) : (
-              <span className="service-soon">Example coming soon</span>
-            )}
-          </article>
-        ))}
+      <section className="section-block">
+        <div className="section-heading">
+          <p className="eyebrow">{t("page.services.analysisEyebrow", lang)}</p>
+          <h2>{t("page.services.analysisTitle", lang)}</h2>
+        </div>
+        <div className="service-grid">
+          {services.map((s) => <ServiceCard key={s.title} s={s} />)}
+        </div>
+      </section>
+      <section className="section-block">
+        <div className="section-heading">
+          <p className="eyebrow">{t("page.services.mediaEyebrow", lang)}</p>
+          <h2>{t("page.services.mediaTitle", lang)}</h2>
+        </div>
+        <div className="service-grid">
+          {mediaServices.map((s) => <ServiceCard key={s.title} s={s} />)}
+        </div>
       </section>
     </div>
   );

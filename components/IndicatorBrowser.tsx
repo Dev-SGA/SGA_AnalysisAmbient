@@ -24,7 +24,7 @@ export function IndicatorBrowser({ media }: { media: MediaIndex }) {
   const [profKey, setProfKey] = useState(position.profiles[0].key);
   const profile = position.profiles.find((p) => p.key === profKey) ?? position.profiles[0];
   const [query, setQuery] = useState("");
-  const [closed, setClosed] = useState<Record<string, boolean>>({});
+  const [open, setOpen] = useState<Record<string, boolean>>({});
   const [showGuide, setShowGuide] = useState(false);
   const q = query.trim().toLowerCase();
 
@@ -32,18 +32,18 @@ export function IndicatorBrowser({ media }: { media: MediaIndex }) {
     const next = INDICATOR_POSITIONS.find((p) => p.key === key)!;
     setPosKey(key);
     setProfKey(next.profiles[0].key);
-    setClosed({});
+    setOpen({});
   };
 
   const ids = useMemo(
     () => ["differential", ...profile.moments.flatMap((m) => [m.key, ...m.indicators.map((i) => `${m.key}/${i.key}`)])],
     [profile],
   );
-  const setAll = (collapse: boolean) => setClosed(Object.fromEntries(ids.map((id) => [id, collapse])));
-  const toggle = (id: string) => setClosed((c) => ({ ...c, [id]: !c[id] }));
+  const setAll = (expand: boolean) => setOpen(Object.fromEntries(ids.map((id) => [id, expand])));
+  const toggle = (id: string) => setOpen((c) => ({ ...c, [id]: !c[id] }));
 
   const total = countProfile(profile);
-  const diffOpen = !closed.differential;
+  const diffOpen = !!open.differential;
 
   return (
     <div className="ind">
@@ -58,7 +58,7 @@ export function IndicatorBrowser({ media }: { media: MediaIndex }) {
 
       <div className="ind-tabs ind-tabs-sub" role="tablist" aria-label={t("ind.profile")}>
         {position.profiles.map((p) => (
-          <button key={p.key} role="tab" aria-selected={p.key === profKey} className={p.key === profKey ? "active" : ""} onClick={() => { setProfKey(p.key); setClosed({}); }}>
+          <button key={p.key} role="tab" aria-selected={p.key === profKey} className={p.key === profKey ? "active" : ""} onClick={() => { setProfKey(p.key); setOpen({}); }}>
             {t("ind.profile")}: {L(p.name, lang)}
             <em>{countProfile(p)}</em>
           </button>
@@ -70,8 +70,8 @@ export function IndicatorBrowser({ media }: { media: MediaIndex }) {
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("ind.search")} aria-label={t("ind.search")} />
         </div>
         <div className="ind-tools">
-          <button type="button" onClick={() => setAll(false)}>{t("ind.expand")}</button>
-          <button type="button" onClick={() => setAll(true)}>{t("ind.collapse")}</button>
+          <button type="button" onClick={() => setAll(true)}>{t("ind.expand")}</button>
+          <button type="button" onClick={() => setAll(false)}>{t("ind.collapse")}</button>
           <button type="button" onClick={() => setShowGuide((v) => !v)}>{showGuide ? t("ind.hide") : t("ind.how")}</button>
         </div>
       </div>
@@ -122,14 +122,14 @@ export function IndicatorBrowser({ media }: { media: MediaIndex }) {
         {profile.moments.map((sm) => {
           const visible = q ? sm.indicators.filter((i) => matches(i, q)) : sm.indicators;
           if (q && !visible.length) return null;
-          const smOpen = q ? true : !closed[sm.key];
+          const smOpen = q ? true : !!open[sm.key];
           return (
             <section key={sm.key} className="ind-sm">
               <header>
                 <button type="button" className="ind-head" onClick={() => toggle(sm.key)} aria-expanded={smOpen}>
                   <span className={`ind-chev ${smOpen ? "open" : ""}`}><Icon name="chevron" size={16} /></span>
                   <h3>{L(sm.name, lang)}</h3>
-                  <em>{sm.indicators.length} {t("ind.indicators")} · {countMoment(sm)} {t("ind.subIndicators")}</em>
+                  <em>{sm.indicators.length} {t(sm.indicators.length === 1 ? "ind.indicator" : "ind.indicators")} · {countMoment(sm)} {t("ind.subIndicators")}</em>
                 </button>
               </header>
 
@@ -137,7 +137,7 @@ export function IndicatorBrowser({ media }: { media: MediaIndex }) {
                 <div className="ind-body">
                   {visible.map((mc) => {
                     const id = `${sm.key}/${mc.key}`;
-                    const mcOpen = q ? true : !closed[id];
+                    const mcOpen = q ? true : !!open[id];
                     const name = L(mc.name, lang);
                     return (
                       <article key={mc.key} className="ind-macro">
