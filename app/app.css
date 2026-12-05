@@ -587,3 +587,8 @@
 .topbar-links .topbar-menu a { flex: initial; white-space: normal; font-size: inherit; font-weight: 400; border-radius: 12px; padding: 0.65rem 0.7rem; }
 .topbar-links .topbar-menu a.active { background: rgba(41, 124, 193, 0.22); }
 .topbar-menu a > span:last-child { min-width: 0; }
+
+/* ---------- Home: brain behind the logo ---------- */
+
+.hero-brain { position: absolute; width: 150%; max-width: 420px; height: auto; color: rgba(90, 162, 224, 0.34); pointer-events: none; }
+@media (max-width: 940px) { .hero-brain { width: 95%; max-width: 340px; } }
